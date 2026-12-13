@@ -238,6 +238,14 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* motion layer (Lenis + GSAP) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;background:linear-gradient(90deg,var(--gold-soft),var(--raspberry));transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sw > span{display:inline-block;will-change:transform}
 </style>
 </head>
 <body>
@@ -581,6 +589,67 @@ void main(){
   m.addEventListener('pointerenter',()=>loops.forEach(l=>gsap.to(l.tw,{timeScale:.15*dirSign,duration:.8,overwrite:true})));
   m.addEventListener('pointerleave',()=>loops.forEach(l=>gsap.to(l.tw,{timeScale:dirSign,duration:.8,overwrite:true})));
   addEventListener('resize',()=>loops.forEach(l=>l.tw.invalidate()));
+})();
+</script>
+<script src="js/lenis.min.js"></script>
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const below=el=>el.getBoundingClientRect().top>innerHeight*0.92;
+
+  /* velvet scrolling */
+  if(window.Lenis){
+    const lenis=new Lenis({lerp:.085,wheelMultiplier:.9});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');const el=id==='#top'||id==='#'?0:document.querySelector(id);
+      if(el===null)return;e.preventDefault();lenis.scrollTo(el,{offset:-72,duration:1.5});
+    }));
+  }
+
+  /* reading progress */
+  const bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+  gsap.to(bar,{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.4}});
+
+  /* headings rise word by word */
+  function split(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const parts=n.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+        parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+          const o=document.createElement('span');o.className='sw';const i=document.createElement('span');i.textContent=p;o.appendChild(i);f.appendChild(o);});
+        n.replaceWith(f);
+      }else if(n.nodeType===1&&n.tagName!=='BR'){split(n);}
+    });
+  }
+  document.querySelectorAll('.head h2, .closing h2').forEach(h=>{
+    if(!below(h))return;
+    split(h);const w=h.querySelectorAll('.sw > span');
+    gsap.set(w,{yPercent:115,rotate:2});
+    ScrollTrigger.create({trigger:h,start:'top 88%',once:true,onEnter:()=>gsap.to(w,{yPercent:0,rotate:0,duration:1.15,ease:'expo.out',stagger:.07})});
+  });
+
+  /* photographs open like a curtain */
+  document.querySelectorAll('.swatch, .portrait-wrap .frame').forEach(el=>{
+    if(!below(el))return;
+    gsap.set(el,{clipPath:'inset(100% 0% 0% 0%)'});
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(el,{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.out'})});
+  });
+
+  /* cards and details arrive one after another */
+  const items=[...document.querySelectorAll('.lang h3, .lang .ru, .lang > p:not(.ru), .lang .tags, .t, .std-i, .st, .tier, .manifesto .big, .sign, .closing p, .closing .ctas, .mail')].filter(below);
+  gsap.set(items,{y:36,opacity:0});
+  ScrollTrigger.batch(items,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.09,overwrite:true})});
+
+  /* hero: slow settle and gentle parallax */
+  gsap.from('.hero-art .arch',{scale:1.08,duration:2.4,ease:'power2.out'});
+  gsap.to('.hero-art',{yPercent:-7,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.closing-band',{backgroundPosition:'50% 30%',ease:'none',scrollTrigger:{trigger:'.closing-band',start:'top bottom',end:'bottom top',scrub:true}});
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
 </body>
