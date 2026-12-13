@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Maison Bystrova — бутик-школа языков онлайн: итальянский, английский, испанский и японский. Индивидуальные занятия с лично отобранными преподавателями.">
+<meta name="description" data-i18n-content="meta.desc" content="Maison Bystrova — бутик-школа языков онлайн: итальянский, английский, испанский и японский. Индивидуальные занятия с лично отобранными преподавателями.">
 <meta property="og:title" content="Maison Bystrova">
-<meta property="og:description" content="Бутик-школа языков онлайн: итальянский, английский, испанский и японский.">
+<meta property="og:description" data-i18n-content="meta.ogdesc" content="Бутик-школа языков онлайн: итальянский, английский, испанский и японский.">
 <meta property="og:image" content="img/hero.webp">
 <meta name="theme-color" content="#f7f1ee">
 <title>Maison Bystrova</title>
@@ -50,7 +50,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav nav a:hover{color:var(--ink)}
 .nav nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.nav .right{justify-self:end}
+.nav .right{justify-self:end;display:flex;align-items:center;gap:18px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.2em;color:var(--ink-3)}
+.lang-switch button{background:none;border:0;padding:6px 2px;font:inherit;letter-spacing:inherit;color:var(--ink-3);cursor:pointer;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{color:var(--wine);border-bottom-color:var(--raspberry)}
+@media(max-width:480px){.nav .right .btn{display:none}}
 @media(max-width:960px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}}
 @media(max-width:420px){.logo{font-size:18px;letter-spacing:.14em}}
 
@@ -228,34 +233,34 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">Maison <i>Bystrova</i></a>
-    <nav aria-label="Разделы">
-      <a href="#languages">Языки</a>
-      <a href="#team">Преподаватели</a>
-      <a href="#method">Метод</a>
-      <a href="#programmes">Программы</a>
+    <nav aria-label="Разделы" data-i18n-aria="nav.aria">
+      <a href="#languages" data-i18n="nav.languages">Языки</a>
+      <a href="#team" data-i18n="nav.team">Преподаватели</a>
+      <a href="#method" data-i18n="nav.method">Метод</a>
+      <a href="#programmes" data-i18n="nav.programmes">Программы</a>
     </nav>
-    <div class="right"><a class="btn sm" href="#contact">Записаться</a></div>
+    <div class="right"><div class="lang-switch" role="group" aria-label="Язык сайта / Site language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div><a class="btn sm" href="#contact" data-i18n="nav.book">Записаться</a></div>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
     <div class="hero-copy">
-      <p class="cap">Maison de langues · Бутик-школа языков онлайн</p>
+      <p class="cap" data-i18n="hero.cap">Maison de langues · Бутик-школа языков онлайн</p>
       <h1>
-        <span class="ln"><span>Языки,</span></span>
-        <span class="ln"><span style="--d:.1s">которые <em>звучат</em></span></span>
-        <span class="ln"><span style="--d:.2s">дорого</span></span>
+        <span class="ln"><span data-i18n="hero.l1">Языки,</span></span>
+        <span class="ln"><span style="--d:.1s" data-i18n="hero.l2">которые <em>звучат</em></span></span>
+        <span class="ln"><span style="--d:.2s" data-i18n="hero.l3">дорого</span></span>
       </h1>
-      <p class="lede">Итальянский, английский, испанский и японский с преподавателями, которых Вероника Быстрова отбирает лично. Только индивидуально. Только под вас.</p>
+      <p class="lede" data-i18n="hero.lede">Итальянский, английский, испанский и японский с преподавателями, которых Вероника Быстрова отбирает лично. Только индивидуально. Только под вас.</p>
       <div class="ctas">
-        <a class="btn fill" href="#contact">Подобрать преподавателя <span class="arr">→</span></a>
-        <a class="btn" href="#languages">Смотреть языки</a>
+        <a class="btn fill" href="#contact" data-i18n="hero.cta1">Подобрать преподавателя <span class="arr">→</span></a>
+        <a class="btn" href="#languages" data-i18n="hero.cta2">Смотреть языки</a>
       </div>
     </div>
     <div class="hero-art">
-      <div class="arch" role="img" aria-label="Ноутбук, пионы и чашка эспрессо на розовом мраморе" style="--img:url(img/hero.webp) center/cover no-repeat"></div>
-      <div class="badge"><div><b>1:1</b><span>Только<br>лично</span></div></div>
+      <div class="arch" role="img" data-i18n-aria="hero.img" aria-label="Ноутбук, пионы и чашка эспрессо на розовом мраморе" style="--img:url(img/hero.webp) center/cover no-repeat"></div>
+      <div class="badge"><div><b>1:1</b><span data-i18n="hero.badge">Только<br>лично</span></div></div>
       <span class="note">Italiano · English · Español · <span lang="ja">日本語</span></span>
     </div>
   </div>
@@ -270,16 +275,16 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section id="about">
     <div class="wrap manifesto">
       <div>
-        <p class="cap" style="margin-bottom:28px">О школе</p>
-        <p class="big">Мы верим, что язык — часть вашего <em>стиля</em>. Его подбирают так же внимательно, как гардероб: по характеру, по случаю, по жизни, которую вы ведёте. Поэтому у нас нет групп и случайных учителей. Есть вы, ваш преподаватель и язык, который <em>звучит как вы</em>.</p>
+        <p class="cap" style="margin-bottom:28px" data-i18n="about.cap">О школе</p>
+        <p class="big" data-i18n="about.big">Мы верим, что язык — часть вашего <em>стиля</em>. Его подбирают так же внимательно, как гардероб: по характеру, по случаю, по жизни, которую вы ведёте. Поэтому у нас нет групп и случайных учителей. Есть вы, ваш преподаватель и язык, который <em>звучит как вы</em>.</p>
         <div class="sign">
-          <div class="medal photo" role="img" aria-label="Вероника Быстрова" style="--img:url(img/veronika.webp)"></div>
-          <div><b>Вероника Быстрова</b><span>Основательница Maison</span></div>
+          <div class="medal photo" role="img" data-i18n-aria="name.veronika.aria" aria-label="Вероника Быстрова" style="--img:url(img/veronika.webp)"></div>
+          <div><b data-i18n="name.veronika">Вероника Быстрова</b><span data-i18n="about.signrole">Основательница Maison</span></div>
         </div>
       </div>
       <figure class="portrait-wrap">
-        <div class="frame" role="img" aria-label="Вероника Быстрова, основательница школы" style="--img:url(img/veronika-arch.webp) center 20%/cover no-repeat"></div>
-        <figcaption><b>Вероника Быстрова</b><span>Основательница</span></figcaption>
+        <div class="frame" role="img" data-i18n-aria="about.img" aria-label="Вероника Быстрова, основательница школы" style="--img:url(img/veronika-arch.webp) center 20%/cover no-repeat"></div>
+        <figcaption><b data-i18n="name.veronika">Вероника Быстрова</b><span data-i18n="role.founder">Основательница</span></figcaption>
       </figure>
     </div>
   </section>
@@ -287,41 +292,41 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section id="languages" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <h2>Четыре <em>языка</em></h2>
-        <p>Урок длится 60 минут. Материалы и записи занятий остаются у вас. Уровни от первого слова до свободной речи.</p>
+        <h2 data-i18n="langs.h2">Четыре <em>языка</em></h2>
+        <p data-i18n="langs.p">Урок длится 60 минут. Материалы и записи занятий остаются у вас. Уровни от первого слова до свободной речи.</p>
       </div>
       <div class="langs">
         <article class="lang" style="--c:#b3305b">
           <div class="swatch" style="--tint:linear-gradient(165deg,#e9c9c4,#d9a9a6);--img:url(img/salon-mirror.webp) center/cover no-repeat"><div class="top"><span>Milano</span><span>45.46° N</span></div><span class="greet" lang="it">Ciao</span></div>
           <h3 lang="it">Italiano</h3>
-          <p class="ru">Итальянский</p>
-          <p>Язык моды, оперы и лучшей кухни мира. Для путешествий, переезда и любви к Италии.</p>
-          <div class="tags"><span>Разговорный</span><span>Поступление в Италию</span><span>Для детей</span></div>
-          <div class="pr"><b>от 3 500 ₽</b><small>за урок</small></div>
+          <p class="ru" data-i18n="it.name">Итальянский</p>
+          <p data-i18n="it.p">Язык моды, оперы и лучшей кухни мира. Для путешествий, переезда и любви к Италии.</p>
+          <div class="tags"><span data-i18n="tag.conv">Разговорный</span><span data-i18n="tag.uni">Поступление в Италию</span><span data-i18n="tag.kids">Для детей</span></div>
+          <div class="pr"><b data-i18n="price.from3500">от 3 500 ₽</b><small data-i18n="price.perlesson">за урок</small></div>
         </article>
         <article class="lang" style="--c:#2c4a72">
           <div class="swatch" style="--tint:linear-gradient(165deg,#e8dccb,#cdb592);--img:url(img/notebook-tea.webp) center/cover no-repeat"><div class="top"><span>London</span><span>51.51° N</span></div><span class="greet" lang="en">Hello</span></div>
           <h3 lang="en">English</h3>
-          <p class="ru">Английский</p>
-          <p>Свободная речь, переговоры и small talk на уровне топ-менеджера.</p>
+          <p class="ru" data-i18n="en.name">Английский</p>
+          <p data-i18n="en.p">Свободная речь, переговоры и small talk на уровне топ-менеджера.</p>
           <div class="tags"><span>Business</span><span>IELTS · Cambridge</span></div>
-          <div class="pr"><b>от 3 500 ₽</b><small>за урок</small></div>
+          <div class="pr"><b data-i18n="price.from3500">от 3 500 ₽</b><small data-i18n="price.perlesson">за урок</small></div>
         </article>
         <article class="lang" style="--c:#c8612b">
           <div class="swatch" style="--tint:linear-gradient(165deg,#efcfbf,#d79e8b);--img:url(img/sevilla.webp) center/cover no-repeat"><div class="top"><span>Madrid</span><span>40.42° N</span></div><span class="greet" lang="es">Hola</span></div>
           <h3 lang="es">Español</h3>
-          <p class="ru">Испанский</p>
-          <p>Испания и Латинская Америка. Тёплый, живой язык двадцати стран.</p>
-          <div class="tags"><span>Разговорный</span><span>DELE · SIELE</span></div>
-          <div class="pr"><b>от 3 500 ₽</b><small>за урок</small></div>
+          <p class="ru" data-i18n="es.name">Испанский</p>
+          <p data-i18n="es.p">Испания и Латинская Америка. Тёплый, живой язык двадцати стран.</p>
+          <div class="tags"><span data-i18n="tag.conv">Разговорный</span><span>DELE · SIELE</span></div>
+          <div class="pr"><b data-i18n="price.from3500">от 3 500 ₽</b><small data-i18n="price.perlesson">за урок</small></div>
         </article>
         <article class="lang" style="--c:#c25478">
           <div class="swatch" style="--tint:linear-gradient(165deg,#f1dde0,#d8b3bc);--img:url(img/kyoto.webp) center/cover no-repeat"><div class="top"><span>Tōkyō</span><span>35.68° N</span></div><span class="greet" lang="ja">こんにちは</span></div>
           <h3 lang="ja">日本語</h3>
-          <p class="ru">Японский</p>
-          <p>Язык эстетики и вежливости. Иероглифы с нуля, бизнес с Японией или поездка мечты.</p>
-          <div class="tags"><span>Кана и кандзи</span><span>JLPT N5 → N1</span></div>
-          <div class="pr"><b>от 3 500 ₽</b><small>за урок</small></div>
+          <p class="ru" data-i18n="ja.name">Японский</p>
+          <p data-i18n="ja.p">Язык эстетики и вежливости. Иероглифы с нуля, бизнес с Японией или поездка мечты.</p>
+          <div class="tags"><span data-i18n="tag.kana">Кана и кандзи</span><span>JLPT N5 → N1</span></div>
+          <div class="pr"><b data-i18n="price.from3500">от 3 500 ₽</b><small data-i18n="price.perlesson">за урок</small></div>
         </article>
       </div>
     </div>
@@ -330,27 +335,27 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section id="team" class="team-sec">
     <div class="wrap">
       <div class="head">
-        <h2>Наши <em>преподаватели</em></h2>
-        <p>Носители языка и педагоги уровня C2. Мы знаем каждого лично и подбираем вам того, с кем будет и полезно, и приятно заниматься.</p>
+        <h2 data-i18n="team.h2">Наши <em>преподаватели</em></h2>
+        <p data-i18n="team.p">Носители языка и педагоги уровня C2. Мы знаем каждого лично и подбираем вам того, с кем будет и полезно, и приятно заниматься.</p>
       </div>
       <div class="team">
         <article class="t founder">
-          <div class="medal photo" role="img" aria-label="Вероника Быстрова" style="--img:url(img/veronika.webp)"></div>
-          <p class="cap">Основательница · English · Español</p>
-          <h3>Вероника Быстрова</h3>
-          <p>Создала школу и лично отбирает каждого преподавателя. Ведёт английский и испанский.</p>
+          <div class="medal photo" role="img" data-i18n-aria="name.veronika.aria" aria-label="Вероника Быстрова" style="--img:url(img/veronika.webp)"></div>
+          <p class="cap" data-i18n="team.v.cap">Основательница · English · Español</p>
+          <h3 data-i18n="name.veronika">Вероника Быстрова</h3>
+          <p data-i18n="team.v.p">Создала школу и лично отбирает каждого преподавателя. Ведёт английский и испанский.</p>
         </article>
         <article class="t">
-          <div class="medal photo" role="img" aria-label="Полина, преподаватель итальянского и английского" style="--img:url(img/polina.webp)"></div>
+          <div class="medal photo" role="img" data-i18n-aria="team.p.aria" aria-label="Полина, преподаватель итальянского и английского" style="--img:url(img/polina.webp)"></div>
           <p class="cap">Italiano · English</p>
-          <h3>Полина</h3>
-          <p>Больше 10 лет преподаёт. Окончила МГЛУ и Università degli Studi di Milano. Готовит к поступлению в итальянские вузы, ведёт итальянский и английский для жизни, занимается с детьми.</p>
+          <h3 data-i18n="team.p.name">Полина</h3>
+          <p data-i18n="team.p.p">Больше 10 лет преподаёт. Окончила МГЛУ и Università degli Studi di Milano. Готовит к поступлению в итальянские вузы, ведёт итальянский и английский для жизни, занимается с детьми.</p>
         </article>
         <article class="t">
-          <div class="medal">ОГ</div>
+          <div class="medal" data-i18n="team.o.ini">ОГ</div>
           <p class="cap"><span lang="ja">日本語</span> · English</p>
-          <h3>Ольга Гуринович</h3>
-          <p>Ведёт японский и английский.</p>
+          <h3 data-i18n="team.o.name">Ольга Гуринович</h3>
+          <p data-i18n="team.o.p">Ведёт японский и английский.</p>
         </article>
       </div>
     </div>
@@ -359,14 +364,14 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section>
     <div class="wrap">
       <div class="head">
-        <h2>Стандарт <em>Maison</em></h2>
-        <p>Каждый преподаватель проходит отбор. В команду попадают только те, кто соответствует всем четырём требованиям.</p>
+        <h2 data-i18n="std.h2">Стандарт <em>Maison</em></h2>
+        <p data-i18n="std.p">Каждый преподаватель проходит отбор. В команду попадают только те, кто соответствует всем четырём требованиям.</p>
       </div>
       <div class="std">
-        <div><b>C<i>2</i></b><span>Уровень владения языком или носитель</span></div>
-        <div><b>5<i>+</i></b><span>Лет преподавания с учениками разных целей</span></div>
-        <div><b>1<i>:</i>1</b><span>Только индивидуальные занятия, без групп</span></div>
-        <div><b>В<i>Б</i></b><span>Личное собеседование с основательницей</span></div>
+        <div><b>C<i>2</i></b><span data-i18n="std.1">Уровень владения языком или носитель</span></div>
+        <div><b>5<i>+</i></b><span data-i18n="std.2">Лет преподавания с учениками разных целей</span></div>
+        <div><b>1<i>:</i>1</b><span data-i18n="std.3">Только индивидуальные занятия, без групп</span></div>
+        <div><b data-i18n="std.4b">В<i>Б</i></b><span data-i18n="std.4">Личное собеседование с основательницей</span></div>
       </div>
     </div>
   </section>
@@ -374,14 +379,14 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section id="method" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <h2>Как мы <em>работаем</em></h2>
-        <p>Четыре шага от первого сообщения до свободной речи.</p>
+        <h2 data-i18n="method.h2">Как мы <em>работаем</em></h2>
+        <p data-i18n="method.p">Четыре шага от первого сообщения до свободной речи.</p>
       </div>
       <div class="steps">
-        <div class="st"><span class="n">i</span><h3>Знакомство</h3><p>Вы рассказываете о своих целях и опыте с языком. Уровень определяем коротким тестом.</p></div>
-        <div class="st"><span class="n">ii</span><h3>Ваш преподаватель</h3><p>Вероника подбирает педагога под ваш язык, цель, темперамент и расписание.</p></div>
-        <div class="st"><span class="n">iii</span><h3>Личный план</h3><p>Программа на три месяца: темы, материалы и понятная цель. Занятия в Zoom в удобное время.</p></div>
-        <div class="st"><span class="n">iv</span><h3>Результат</h3><p>Раз в месяц делаем срез и показываем, как вы выросли. Видно каждый шаг.</p></div>
+        <div class="st"><span class="n">i</span><h3 data-i18n="step1.h">Знакомство</h3><p data-i18n="step1.p">Вы рассказываете о своих целях и опыте с языком. Уровень определяем коротким тестом.</p></div>
+        <div class="st"><span class="n">ii</span><h3 data-i18n="step2.h">Ваш преподаватель</h3><p data-i18n="step2.p">Вероника подбирает педагога под ваш язык, цель, темперамент и расписание.</p></div>
+        <div class="st"><span class="n">iii</span><h3 data-i18n="step3.h">Личный план</h3><p data-i18n="step3.p">Программа на три месяца: темы, материалы и понятная цель. Занятия в Zoom в удобное время.</p></div>
+        <div class="st"><span class="n">iv</span><h3 data-i18n="step4.h">Результат</h3><p data-i18n="step4.p">Раз в месяц делаем срез и показываем, как вы выросли. Видно каждый шаг.</p></div>
       </div>
     </div>
   </section>
@@ -389,30 +394,30 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <section id="programmes" style="padding-top:0">
     <div class="wrap">
       <div class="head">
-        <h2>Программы</h2>
-        <p>Три формата на любой язык школы. Начать можно с любого и перейти на другой в любой момент.</p>
+        <h2 data-i18n="prog.h2">Программы</h2>
+        <p data-i18n="prog.p">Три формата на любой язык школы. Начать можно с любого и перейти на другой в любой момент.</p>
       </div>
       <div class="tiers">
         <article class="tier">
-          <p class="cap">Разовые уроки</p>
+          <p class="cap" data-i18n="t1.cap">Разовые уроки</p>
           <h3>Lezione</h3>
-          <p>Для тех, кто занимается в своём ритме.</p>
-          <ul><li>Урок 60 минут в Zoom</li><li>Материалы и запись урока</li><li>Перенос за 24 часа</li></ul>
-          <div class="pr"><b>3 500 ₽</b><small>за урок</small></div>
+          <p data-i18n="t1.p">Для тех, кто занимается в своём ритме.</p>
+          <ul><li data-i18n="t1.l1">Урок 60 минут в Zoom</li><li data-i18n="t1.l2">Материалы и запись урока</li><li data-i18n="t1.l3">Перенос за 24 часа</li></ul>
+          <div class="pr"><b data-i18n="price.3500">3 500 ₽</b><small data-i18n="price.perlesson">за урок</small></div>
         </article>
         <article class="tier mid">
-          <p class="cap">Абонемент</p>
+          <p class="cap" data-i18n="t2.cap">Абонемент</p>
           <h3>Abonnement</h3>
-          <p>Регулярные занятия и заметный прогресс.</p>
-          <ul><li>12 уроков на месяц</li><li>Личный план на три месяца</li><li>Ежемесячный срез уровня</li></ul>
-          <div class="pr"><b>38 000 ₽</b><small>в месяц</small></div>
+          <p data-i18n="t2.p">Регулярные занятия и заметный прогресс.</p>
+          <ul><li data-i18n="t2.l1">12 уроков на месяц</li><li data-i18n="t2.l2">Личный план на три месяца</li><li data-i18n="t2.l3">Ежемесячный срез уровня</li></ul>
+          <div class="pr"><b data-i18n="price.38000">38 000 ₽</b><small data-i18n="price.permonth">в месяц</small></div>
         </article>
         <article class="tier prive">
-          <p class="cap">Персональное сопровождение</p>
+          <p class="cap" data-i18n="t3.cap">Персональное сопровождение</p>
           <h3>Privé</h3>
-          <p>Максимум внимания для тех, кому язык нужен быстро.</p>
-          <ul><li>Занятия до 5 раз в неделю</li><li>Куратор программы Вероника Быстрова</li><li>Поддержка в мессенджере каждый день</li></ul>
-          <div class="pr"><b>от 60 000 ₽</b><small>в месяц</small></div>
+          <p data-i18n="t3.p">Максимум внимания для тех, кому язык нужен быстро.</p>
+          <ul><li data-i18n="t3.l1">Занятия до 5 раз в неделю</li><li data-i18n="t3.l2">Куратор программы Вероника Быстрова</li><li data-i18n="t3.l3">Поддержка в мессенджере каждый день</li></ul>
+          <div class="pr"><b data-i18n="price.from60000">от 60 000 ₽</b><small data-i18n="price.permonth">в месяц</small></div>
         </article>
       </div>
     </div>
@@ -420,14 +425,14 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
 
   <div class="closing-band" id="contact" style="--img:linear-gradient(rgba(248,225,229,.82),rgba(247,236,236,.9)),url(img/salon.webp) center/cover no-repeat">
     <div class="wrap closing">
-      <p class="cap">Запись на ноябрь открыта</p>
-      <h2>Ваш язык.<br><em>Ваш стиль.</em></h2>
-      <p>Напишите, какой язык вам интересен. Мы подберём преподавателя и удобное время для первого урока.</p>
+      <p class="cap" data-i18n="close.cap">Запись открыта</p>
+      <h2 data-i18n="close.h2">Ваш язык.<br><em>Ваш стиль.</em></h2>
+      <p data-i18n="close.p">Напишите, какой язык вам интересен. Мы подберём преподавателя и удобное время для первого урока.</p>
       <div class="ctas" style="justify-content:center">
         <a class="btn fill" href="https://t.me/" target="_blank" rel="noopener">Telegram <span class="arr">→</span></a>
         <a class="btn" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp <span class="arr">→</span></a>
       </div>
-      <div class="mail"><span>или почта</span><code id="mail">hello@maisonbystrova.com</code><button id="copy" type="button">Скопировать</button></div>
+      <div class="mail"><span data-i18n="close.mail">или почта</span><code id="mail">hello@maisonbystrova.com</code><button id="copy" type="button" data-i18n="copy.btn">Скопировать</button></div>
     </div>
   </div>
 </main>
@@ -436,12 +441,12 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="fwrap">
       <span>Italiano · English · Español · <span lang="ja">日本語</span></span>
-      <span>Онлайн по всему миру · Zoom</span>
+      <span data-i18n="foot.online">Онлайн по всему миру · Zoom</span>
     </div>
     <div class="wordmark" aria-hidden="true">Bystrova</div>
     <div class="fwrap">
       <span>© 2026 Maison Bystrova</span>
-      <span>Бутик-школа языков Вероники Быстровой</span>
+      <span data-i18n="foot.school">Бутик-школа языков Вероники Быстровой</span>
     </div>
   </div>
 </footer>
@@ -499,12 +504,40 @@ void main(){
 
   document.getElementById('copy').addEventListener('click',function(){
     const btn=this,el=document.getElementById('mail');
-    const done=()=>{btn.textContent='Скопировано';setTimeout(()=>btn.textContent='Скопировать',1800)};
-    const fallback=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Выделено, нажмите Ctrl+C'};
+    const done=()=>{btn.textContent=t('copy.done');setTimeout(()=>btn.textContent=t('copy.btn'),1800)};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent=t('copy.sel')};
     try{navigator.clipboard.writeText(el.textContent).then(done,fallback)}catch(e){fallback()}
   });
 })();
 </script>
 
+<script>
+(function(){
+  const EN={"meta.ogdesc": "Boutique online language school: Italian, English, Spanish and Japanese.", "nav.aria": "Sections", "nav.languages": "Languages", "nav.team": "Teachers", "nav.method": "Method", "nav.programmes": "Programmes", "nav.book": "Book a lesson", "hero.cap": "Maison de langues · Boutique online language school", "hero.l1": "Languages", "hero.l2": "that <em>sound</em>", "hero.l3": "luxurious", "hero.lede": "Italian, English, Spanish and Japanese with teachers personally selected by Veronika Bystrova. One-to-one only. Tailored to you.", "hero.cta1": "Find my teacher <span class=\"arr\">→</span>", "hero.cta2": "Explore languages", "hero.img": "Laptop, peonies and an espresso on pink marble", "hero.badge": "One-to-one<br>only", "about.cap": "About the school", "about.big": "We believe a language is part of your <em>style</em>. It deserves the same care as a wardrobe: chosen for your character, the occasion and the life you lead. That is why we have no groups and no random teachers. Just you, your teacher and a language that <em>sounds like you</em>.", "name.veronika.aria": "Veronika Bystrova", "name.veronika": "Veronika Bystrova", "about.signrole": "Founder of Maison", "about.img": "Veronika Bystrova, founder of the school", "role.founder": "Founder", "langs.h2": "Four <em>languages</em>", "langs.p": "Each lesson lasts 60 minutes. You keep all materials and lesson recordings. From your very first word to fluent speech.", "it.name": "Italian", "it.p": "The language of fashion, opera and the finest cuisine in the world. For travel, relocation and a love of Italy.", "tag.conv": "Conversation", "tag.uni": "University in Italy", "tag.kids": "For children", "en.name": "English", "en.p": "Fluent speech, negotiations and small talk at an executive level.", "es.name": "Spanish", "es.p": "Spain and Latin America. A warm, lively language spoken in twenty countries.", "ja.name": "Japanese", "ja.p": "The language of aesthetics and courtesy. Kanji from scratch, business with Japan or the trip of a lifetime.", "tag.kana": "Kana and kanji", "price.from3500": "from 3,500 ₽", "price.perlesson": "per lesson", "team.h2": "Our <em>teachers</em>", "team.p": "Native speakers and C2-level educators. We know each of them personally and match you with someone who is both effective and a pleasure to learn with.", "team.v.cap": "Founder · English · Español", "team.v.p": "Founded the school and personally selects every teacher. Teaches English and Spanish.", "team.p.aria": "Polina, Italian and English teacher", "team.p.name": "Polina", "team.p.p": "Has been teaching for more than 10 years. Graduated from Minsk State Linguistic University and the Università degli Studi di Milano. Prepares students for Italian universities, teaches Italian and English for everyday life and works with children.", "team.o.ini": "OG", "team.o.name": "Olga Gurinovich", "team.o.p": "Teaches Japanese and English.", "std.h2": "The <em>Maison</em> standard", "std.p": "Every teacher goes through a selection process. Only those who meet all four requirements join the team.", "std.1": "C2 proficiency or a native speaker", "std.2": "Years of teaching students with different goals", "std.3": "One-to-one lessons only, no groups", "std.4b": "V<i>B</i>", "std.4": "A personal interview with the founder", "method.h2": "How we <em>work</em>", "method.p": "Four steps from your first message to confident speech.", "step1.h": "Getting to know you", "step1.p": "You tell us about your goals and your experience with the language. We assess your level with a short test.", "step2.h": "Your teacher", "step2.p": "Veronika matches you with a teacher who suits your language, goals, temperament and schedule.", "step3.h": "Your plan", "step3.p": "A three-month programme: topics, materials and a clear goal. Lessons on Zoom at a time that suits you.", "step4.h": "Results", "step4.p": "Once a month we review your level and show you how far you have come. Every step is visible.", "prog.h2": "Programmes", "prog.p": "Three formats for any of our languages. Start with whichever you like and switch at any time.", "t1.cap": "Single lessons", "t1.p": "For those who learn at their own pace.", "t1.l1": "A 60-minute lesson on Zoom", "t1.l2": "Materials and a recording of the lesson", "t1.l3": "Rescheduling up to 24 hours ahead", "price.3500": "3,500 ₽", "t2.cap": "Monthly plan", "t2.p": "Regular lessons and visible progress.", "t2.l1": "12 lessons a month", "t2.l2": "A personal three-month plan", "t2.l3": "A monthly level review", "price.38000": "38,000 ₽", "price.permonth": "per month", "t3.cap": "Personal coaching", "t3.p": "Maximum attention for those who need a language fast.", "t3.l1": "Up to 5 lessons a week", "t3.l2": "Programme curated by Veronika Bystrova", "t3.l3": "Daily support in your messenger", "price.from60000": "from 60,000 ₽", "close.cap": "Enrolment is open", "close.h2": "Your language.<br><em>Your style.</em>", "close.p": "Tell us which language interests you. We will find you a teacher and a convenient time for your first lesson.", "close.mail": "or email", "copy.btn": "Copy", "foot.online": "Online worldwide · Zoom", "foot.school": "Veronika Bystrova’s boutique language school", "copy.done": "Copied", "copy.sel": "Selected, press Ctrl+C", "meta.desc": "Maison Bystrova is a boutique online language school: Italian, English, Spanish and Japanese. One-to-one lessons with personally selected teachers."};
+  const els=[...document.querySelectorAll('[data-i18n]')], arias=[...document.querySelectorAll('[data-i18n-aria]')], metas=[...document.querySelectorAll('[data-i18n-content]')];
+  const RU=new Map(), RUa=new Map(), RUm=new Map();
+  els.forEach(e=>RU.set(e,e.innerHTML)); arias.forEach(e=>RUa.set(e,e.getAttribute('aria-label'))); metas.forEach(e=>RUm.set(e,e.getAttribute('content')));
+  const RUtxt={'copy.btn':'Скопировать','copy.done':'Скопировано','copy.sel':'Выделено, нажмите Ctrl+C'};
+  const titles={ru:document.title,en:'Maison Bystrova · Boutique language school'};
+  let lang='ru';
+  window.t=k=>lang==='en'?EN[k]:RUtxt[k];
+  function set(l,save){
+    lang=l==='en'?'en':'ru';
+    document.documentElement.lang=lang;
+    els.forEach(e=>{const k=e.dataset.i18n;e.innerHTML=lang==='en'&&EN[k]!=null?EN[k]:RU.get(e)});
+    arias.forEach(e=>{const k=e.dataset.i18nAria;e.setAttribute('aria-label',lang==='en'&&EN[k]?EN[k]:RUa.get(e))});
+    metas.forEach(e=>{const k=e.dataset.i18nContent;e.setAttribute('content',lang==='en'&&EN[k]?EN[k]:RUm.get(e))});
+    document.title=titles[lang];
+    document.querySelectorAll('[data-set-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===lang)));
+    if(save){try{localStorage.setItem('mb-lang',lang)}catch(e){}}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.setLang,true)));
+  let start=null;
+  try{start=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(start!=='en'&&start!=='ru'){try{start=localStorage.getItem('mb-lang')}catch(e){start=null}}
+  if(start!=='en'&&start!=='ru'){const nl=(navigator.languages||[navigator.language||'ru']).map(x=>String(x).toLowerCase());start=nl.some(x=>/^(ru|uk|be|kk)\b/.test(x))?'ru':'en'}
+  if(start==='en')set('en',false);
+})();
+</script>
 </body>
 </html>
