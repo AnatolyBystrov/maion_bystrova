@@ -91,13 +91,24 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 .hero-art .note{position:absolute;right:20px;bottom:20px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2);background:rgba(247,241,238,.8);padding:8px 12px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{max-width:420px;width:100%;justify-self:center;margin-top:16px}.hero-art .badge{left:-8px;width:104px;height:104px}.hero-art .badge b{font-size:36px}}
 
-/* marquee */
-.marquee{overflow:hidden;padding-block:26px;background:var(--wine)}
-.mq{display:flex;width:max-content;animation:scroll 46s linear infinite;align-items:center}
-.mq span{font-family:var(--display);font-size:clamp(44px,6vw,88px);line-height:1;white-space:nowrap;padding-inline:.4em;color:var(--peony-2)}
-.mq span:nth-child(even){font-style:italic;color:var(--gold-soft)}
-.mq span:lang(ja){font-size:clamp(34px,4.6vw,66px)}
-.mq i{font-style:normal;color:var(--peony);font-size:18px}
+/* marquee: two counter-running rows, speed follows scroll velocity (GSAP) */
+.marquee{position:relative;overflow:hidden;padding-block:34px 30px;background:radial-gradient(120% 140% at 50% 0%,#7a2a3f 0%,var(--wine) 45%,var(--wine-deep) 100%);isolation:isolate}
+.marquee::before,.marquee::after{content:"";position:absolute;left:0;right:0;height:5px;border-block:1px solid rgba(217,184,119,.45);pointer-events:none}
+.marquee::before{top:12px}.marquee::after{bottom:12px}
+.mq-fade{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--wine-deep),transparent 9%,transparent 91%,var(--wine-deep))}
+.mq-row{overflow:hidden}
+.mq{display:flex;width:max-content;align-items:center;will-change:transform}
+.mq-row.big .mq span{font-family:var(--display);font-weight:300;font-size:clamp(46px,6.4vw,96px);line-height:1.08;letter-spacing:.01em;white-space:nowrap;padding-inline:.42em;color:var(--peony-2)}
+.mq-row.big .mq span.o{color:transparent;-webkit-text-stroke:1px rgba(242,196,205,.7);font-style:italic}
+.mq-row.big .mq span:lang(ja){font-size:clamp(36px,5vw,74px);font-style:normal}
+.mq-row.small{margin-top:6px}
+.mq-row.small .mq span{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,2vw,30px);white-space:nowrap;padding-inline:.9em;color:var(--gold-soft);letter-spacing:.02em}
+.mq-row.small .mq span:lang(ja){font-style:normal;font-size:clamp(17px,1.7vw,25px)}
+.mq i{flex:none;display:block;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold-soft);margin-inline:.3em}
+.mq-row.small .mq i{width:5px;height:5px;background:var(--peony);border:0}
+.no-gsap .mq{animation:scroll 60s linear infinite}
+.no-gsap .mq-row.small .mq{animation-direction:reverse;animation-duration:70s}
+@media (prefers-reduced-motion: reduce){.mq{animation:none!important;transform:none!important}}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 section{padding-block:clamp(80px,10vw,140px)}
@@ -267,10 +278,9 @@ footer{padding-block:56px 28px;overflow:hidden;border-top:1px solid var(--line)}
   </div>
 
   <div class="marquee" aria-hidden="true">
-    <div class="mq">
-      <span>Italiano</span><i>✦</i><span>bella figura</span><i>✦</i><span>English</span><i>✦</i><span>well spoken</span><i>✦</i><span>Español</span><i>✦</i><span>con elegancia</span><i>✦</i><span lang="ja">日本語</span><i>✦</i><span>kotoba</span><i>✦</i>
-      <span>Italiano</span><i>✦</i><span>bella figura</span><i>✦</i><span>English</span><i>✦</i><span>well spoken</span><i>✦</i><span>Español</span><i>✦</i><span>con elegancia</span><i>✦</i><span lang="ja">日本語</span><i>✦</i><span>kotoba</span><i>✦</i>
-    </div>
+    <div class="mq-row big"><div class="mq"><span>Italiano</span><i></i><span class="o">English</span><i></i><span>Español</span><i></i><span class="o" lang="ja">日本語</span><i></i></div></div>
+    <div class="mq-row small"><div class="mq"><span lang="it">la bella figura</span><i></i><span lang="en">beautifully spoken</span><i></i><span lang="es">con elegancia</span><i></i><span lang="ja">言葉の美しさ</span><i></i><span lang="it">parlare con stile</span><i></i><span lang="en">the art of conversation</span><i></i><span lang="es">el arte de hablar</span><i></i><span lang="ja">おもてなし</span><i></i></div></div>
+    <div class="mq-fade"></div>
   </div>
 
   <section id="about">
@@ -531,6 +541,46 @@ void main(){
   if(start!=='en'&&start!=='ru'){try{start=localStorage.getItem('mb-lang')}catch(e){start=null}}
   if(start!=='en'&&start!=='ru'){const nl=(navigator.languages||[navigator.language||'ru']).map(x=>String(x).toLowerCase());start=nl.some(x=>/^(ru|uk|be|kk)\b/.test(x))?'ru':'en'}
   if(start==='en')set('en',false);
+})();
+</script>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  const rows=[...document.querySelectorAll('.marquee .mq')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  if(!window.gsap){document.documentElement.classList.add('no-gsap');return;}
+  gsap.registerPlugin(ScrollTrigger);
+  // clone the set until each row is at least twice the viewport wide, then loop by half its width
+  const loops=rows.map((row,i)=>{
+    const base=row.innerHTML;
+    while(row.scrollWidth<innerWidth*2.2)row.insertAdjacentHTML('beforeend',base);
+    row.insertAdjacentHTML('beforeend',row.innerHTML);
+    const dir=i===0?-1:1, speed=i===0?42:30; // px per second
+    const w=()=>row.scrollWidth/2;
+    gsap.set(row,{x:dir<0?0:-w()});
+    const tw=gsap.to(row,{x:dir<0?()=>-w():0,duration:()=>w()/speed,ease:'none',repeat:-1,
+      modifiers:{x:gsap.utils.unitize(x=>dir<0?gsap.utils.wrap(-w(),0,parseFloat(x)):gsap.utils.wrap(-w(),0,parseFloat(x)))}});
+    return {row,tw};
+  });
+  // scroll velocity: speed up, skew a little, ease back
+  const skew=gsap.quickTo(rows,'skewX',{duration:.6,ease:'power3'});
+  let dirSign=1;
+  ScrollTrigger.create({trigger:'.marquee',start:'top bottom',end:'bottom top',
+    onUpdate(self){
+      const v=self.getVelocity();
+      const boost=1+Math.min(Math.abs(v)/350,5);
+      loops.forEach(l=>{gsap.to(l.tw,{timeScale:boost*dirSign,duration:.2,overwrite:true});gsap.to(l.tw,{timeScale:dirSign,duration:1.4,delay:.25,ease:'power2.out'})});
+      skew(gsap.utils.clamp(-8,8,v/-250));
+      clearTimeout(this._t);this._t=setTimeout(()=>skew(0),160);
+    }});
+  // hover: glide to a near stop
+  const m=document.querySelector('.marquee');
+  m.addEventListener('pointerenter',()=>loops.forEach(l=>gsap.to(l.tw,{timeScale:.15*dirSign,duration:.8,overwrite:true})));
+  m.addEventListener('pointerleave',()=>loops.forEach(l=>gsap.to(l.tw,{timeScale:dirSign,duration:.8,overwrite:true})));
+  addEventListener('resize',()=>loops.forEach(l=>l.tw.invalidate()));
 })();
 </script>
 </body>
